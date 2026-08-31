@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.8)
+cmake_minimum_required(VERSION 3.20)
 project(yhs_can_control)
 
 if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
@@ -44,7 +44,7 @@ ament_target_dependencies(
 
 install(TARGETS yhs_can_control_node
   DESTINATION lib/${PROJECT_NAME})
-  
+
 install(DIRECTORY launch params
     DESTINATION share/${PROJECT_NAME})
 
