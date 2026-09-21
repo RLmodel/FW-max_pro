@@ -24,7 +24,7 @@
 
 #include "geometry_msgs/msg/pose_with_covariance.hpp"
 #include "geometry_msgs/msg/twist_with_covariance.hpp"
-#include "tf2/LinearMath/Quaternion.h"
+#include "tf2/LinearMath/Quaternion.hpp"
 #include "nav_msgs/msg/odometry.hpp"
 
 #include "yhs_can_interfaces/msg/io_cmd.hpp"
