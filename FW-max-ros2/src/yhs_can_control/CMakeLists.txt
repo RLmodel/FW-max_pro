@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.8)
+cmake_minimum_required(VERSION 3.20)
 project(yhs_can_control)
 
 if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
@@ -28,23 +28,25 @@ target_include_directories(yhs_can_control_node PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
   $<INSTALL_INTERFACE:include>)
 target_compile_features(yhs_can_control_node PUBLIC c_std_99 cxx_std_17)  # Require C99 and C++17
-ament_target_dependencies(
-  yhs_can_control_node
-  "tf2_ros"
-  "tf2"
-  "tf2_geometry_msgs"
-  "std_msgs"
-  "rclcpp"
-  "nav2_msgs"
-  "tf2_msgs"
-  "sensor_msgs"
-  "geometry_msgs"
-  "yhs_can_interfaces"
+target_link_libraries(yhs_can_control_node PRIVATE
+  ${geometry_msgs_TARGETS}
+  ${nav2_msgs_TARGETS}
+  ${sensor_msgs_TARGETS}
+  ${std_msgs_TARGETS}
+  ${tf2_geometry_msgs_TARGETS}
+  ${tf2_msgs_TARGETS}
+  ${tf2_ros_TARGETS}
+  ${tf2_TARGETS}
+  ${yhs_can_interfaces_TARGETS}
+  rclcpp::rclcpp
+  tf2::tf2
+  tf2_geometry_msgs::tf2_geometry_msgs
+  tf2_ros::tf2_ros
 )
 
 install(TARGETS yhs_can_control_node
   DESTINATION lib/${PROJECT_NAME})
-  
+
 install(DIRECTORY launch params
     DESTINATION share/${PROJECT_NAME})
 
